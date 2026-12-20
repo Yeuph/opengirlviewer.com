@@ -33,6 +33,16 @@
   <p class="muted small">OpenGirl was called Babygirl Viewer until December 2026.</p>
   <p>What changed in each public release of OpenGirl, newest first, in plain words. Changes to what OpenGirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where OpenGirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">opengirlviewer.com/protocol.html</a>.</p>
   <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one OpenGirl shows on its login screen and in About, and sends when it logs in.</p>
+  <h2><span>Alpha 7, update 3: v0.7.3-alpha (build 96e17743), 20 December 2026</span></h2>
+  <ul>
+    <li><strong>(protocol)</strong> The Library is in your inventory: a "Library (read-only)" folder sits under your own folders. Click an item for its menu. <strong>Copy to My Inventory</strong> puts a copy in your folder for that kind of item. Or choose <strong>Copy (to paste)</strong>, right-click one of your own folders and choose <strong>Paste here</strong>. Chat shows one line when a copy starts and one when it ends ("Copied", "Couldn't confirm" or "Not copied").</li>
+    <li><strong>(protocol)</strong> Content setting: Preferences &gt; Privacy has "Content I want to see: General / Moderate / Adult". It shows your account's current setting, sends your pick to Second Life, and shows the grid's answer in one line.</li>
+    <li><strong>(protocol)</strong> Fewer refused textures when a lot is loading at once. Avatar bake textures were refused in bursts when the upload queue was full, and a refused texture was downloaded and decoded again on every pass. Downloads now wait while the queue is full, and room is always kept for avatar bakes.</li>
+    <li>Faster with many avatars around. Avatars were rebuilt every time the camera crossed a distance band, even when nothing about them had changed. Unchanged avatars are now skipped: about 12 ms faster on a typical frame in our recorded busy-club test with the camera moving (Ryzen 1700 PC); live scenes will vary.</li>
+    <li>Goth theme: the dim grey hint text is brighter and easier to read. Tinted hints (chat timestamps, the version line on the login screen) keep their tint.</li>
+    <li><strong>(protocol)</strong> The version is now 0.7.3 everywhere it shows.</li>
+    <li><strong>(privacy)</strong> The website now counts clicks on the "Get it" link in the "A new beta is available" line. It counts clicks only and records nothing about you. The <a href="privacy.html">privacy page</a> says exactly what is counted.</li>
+  </ul>
   <h2><span>Alpha 7, update 2: v0.7.2-alpha (build df7bf737), 18 December 2026</span></h2>
   <ul>
     <li>Landmarks: every landmark has a Teleport button and shows how many people are in its region right now. The count is green when someone is there and red when nobody is, on every theme.</li>
