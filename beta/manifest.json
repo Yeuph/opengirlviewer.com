@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "newest": {
-    "version": "2026.12.16.03.58",
+    "version": "2026.12.20.15.01",
     "installer_url": "https://babygirlviewer.com/get/no-auto-update.exe",
-    "sha256": "5a7e0e442eb1bd067bd438eb32de868b61410649db034bb93460ce3829ab64f7",
-    "size": 46597176,
-    "notes": "v0.7.0-alpha",
+    "sha256": "5219d5087b044bfa55566e99016ea5f224639186c66b5d31cfed0f88faa930f7",
+    "size": 46904640,
+    "notes": "v0.7.3-alpha",
     "notes_url": "https://opengirlviewer.com/changelog.html"
   },
-  "download_page": "https://opengirlviewer.com/download.html"
+  "download_page": "https://babygirlviewer.com/dl/update/page"
 }
