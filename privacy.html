@@ -140,6 +140,40 @@
   textures and sounds, because those are how we find a bug; we never share them. We use the zip only to fix bugs. If you post it in the
   <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a>, everyone in that server can see it.</p>
 
+  <h2><span>Recordings (OpenSuite only)</span></h2>
+  <p>OpenSuite, our developer kit, has a Record button that saves a Second Life session to a file so a bug can be
+  played back and found. The OpenGirl viewer you download from this site has no recorder. A recording is saved in
+  OpenSuite's <code>captures</code> folder on your PC, named after the place and the time it started. OpenSuite does
+  not upload it; it leaves your PC only if you send it yourself. If you ask an AI assistant (for example Claude Code)
+  to read a recording, what it reads is sent to that assistant's provider under their terms.</p>
+  <ul>
+    <li><strong>The privacy filter is always on.</strong> In OpenSuite's record build it can't be turned off: chat and
+      IM text are emptied, avatar names and the avatar IDs it recognises are replaced with stand-ins everywhere they
+      appear, hover text is emptied, other kept text becomes a token, and messages it doesn't know are dropped.</li>
+    <li><strong>The asset files are encrypted, the rest is not.</strong> Every texture, mesh, animation, baked avatar
+      texture, sound, material, landmark, clothing item, body part, gesture and environment setting is encrypted before
+      it is written, with a key Windows keeps for your account on this PC
+      (<code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>). The rest of a recording is not encrypted and anyone who
+      has the file can read it: the start time, the places, what happened, the objects (their shapes, positions,
+      colours and texture and mesh IDs), the IDs of the assets, your own avatar's baked texture IDs, the exact size of
+      each encrypted asset, and a short code that is the same in every recording you make.</li>
+    <li><strong>What the encryption does and doesn't do.</strong> Copying a recording to another PC or Windows account
+      doesn't hand over the asset files: it plays back without them and says how many were missing. But the recording
+      lists the asset IDs, and most assets can be downloaded from Second Life by ID. Any program running as you, and
+      the PC's administrators, can open the encrypted files. It is not DRM, it does not detect changes to the file, and
+      it does not make a recording anonymous.</li>
+    <li><strong>No key, no recording.</strong> If Windows can't open or make the key, nothing is recorded; it never
+      records the assets unencrypted instead.</li>
+    <li><strong>The key, and deleting it.</strong> The key is the file
+      <code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>. Uninstalling OpenSuite keeps it, so a reinstall can still
+      open your old recordings. If you also delete your recordings when uninstalling (or uninstall with
+      <code>/PURGE=1</code>), the key is deleted too, and the assets in any copies of your recordings can no longer be
+      opened. To delete it yourself, close OpenSuite and delete that file; the next recording makes a new key.</li>
+    <li><strong>Recording is off on Linux</strong> (under Wine) for now.</li>
+    <li><strong>Developer builds record without encryption.</strong> If you build OpenGirl yourself in its developer
+      configuration, its recordings are not encrypted; OpenSuite's Record button refuses that build.</li>
+  </ul>
+
   <h2><span>Uninstalling</span></h2>
   <p>By default the uninstaller deletes everything OpenGirl saved: the program, its cache and logs, your saved logins,
   chat and IM history and settings, Ellie's sign-ins, your panel layout and the sound cache. To keep your settings and
