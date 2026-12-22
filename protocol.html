@@ -95,7 +95,26 @@
   <p>Where in our code: none of these messages has a sender anywhere in OpenGirl's source.</p>
   <p>Messages OpenGirl does not understand are counted and ignored; it never answers them. Where in our code: <code>src/Viewer/UdpCircuit.hs:980</code>, <code>:1059</code>, <code>:1069</code>.</p>
   <h2><span>9. RLV</span></h2>
-  <p>OpenGirl implements the RLV scripting interface, which lets objects the user wears or owns restrict or drive parts of the user's own viewer. Commands arrive as the interface describes, and OpenGirl answers version queries in that interface's own format, naming OpenGirl (see section 1). RLV only ever affects the viewer of the person using it. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</p>
+  <p>OpenGirl implements part of the RLV scripting interface, which lets objects the user wears or owns restrict or drive parts of the user's own viewer. Commands arrive as the interface describes, and OpenGirl answers version queries in that interface's own format, naming OpenGirl (see section 1). RLV only ever affects the viewer of the person using it. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</p>
+  <p>The rest of this section describes v0.7.3-alpha, and its <code>file:line</code> references are to the v0.7.3-alpha source.</p>
+  <p><strong>Rules that work:</strong></p>
+  <ul>
+    <li>Sitting and standing up: <code>sit</code> and <code>unsit</code> stop the user's own sitting and standing; <code>sittp</code> limits only sits that an object forces, not the user's own. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:326-342</code>, <code>src/Viewer/RLVLocks.hs:291-306</code>.</li>
+    <li>Sending local chat: <code>sendchat</code>, <code>chatshout</code>, <code>chatnormal</code>, <code>chatwhisper</code> and <code>redirchat</code>. Emotes (<code>/me</code>) and other channels are not limited. Where in our code: <code>src/Viewer/RLVState.hs:602-612</code>.</li>
+    <li>Wearing, taking off and detaching: <code>detach</code>, <code>addattach</code>, <code>remattach</code>, <code>addoutfit</code> and <code>remoutfit</code>. Where in our code: <code>src/Viewer/RLVLocks.hs:149-151</code> and <code>:376-436</code>.</li>
+  </ul>
+  <p><strong>Rules that have no effect yet.</strong> OpenGirl accepts these and lists them in the RLV Status panel as if they were active, but nothing in the viewer obeys them. Where in our code: the panel texts are in <code>src/Viewer/GUI/RLVPanel.hs:198-224</code>; no code outside the RLV files checks these rules.</p>
+  <ul>
+    <li><code>tploc</code>, <code>tplure</code>, <code>tplm</code>: teleporting to a place, by an offer from someone, or to a landmark is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:199-201</code>.</li>
+    <li><code>sendim</code>, <code>recvim</code>: sending and receiving IMs is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:205-206</code>.</li>
+    <li><code>recvchat</code>: incoming local chat is not hidden. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:215</code>.</li>
+    <li><code>shownames</code>, <code>showloc</code>: names and the user's location are not hidden. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:207-208</code>.</li>
+    <li><code>showinv</code>, <code>showworldmap</code>, <code>showminimap</code>: the inventory, the world map and the minimap stay available. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:212</code>, <code>:218-219</code>.</li>
+    <li><code>fartouch</code>: touching from far away is not limited. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:211</code>.</li>
+    <li><code>fly</code>: flying is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:213</code>.</li>
+    <li><code>edit</code>, <code>rez</code>: editing and rezzing objects is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:216-217</code>.</li>
+    <li>Also without effect; the panel shows them only as "Restricted:" and the name: <code>tprequest</code>, <code>startim</code>, <code>recvemote</code>, <code>shownametags</code>, <code>showhovertextall</code>, <code>showhovertextworld</code>, <code>showhovertexthud</code>, <code>viewnote</code>, <code>viewscript</code>, <code>viewtexture</code>, <code>touchfar</code>, <code>touchall</code>, <code>touchthis</code>, <code>touchme</code>, <code>temprun</code>, <code>alwaysrun</code>, <code>camunlock</code>, <code>setcam_avdistmax</code>, <code>setcam_avdistmin</code>, <code>setenv</code>, <code>setdebug</code>, <code>editobj</code>, <code>rediremote</code>. Where in our code: <code>src/Viewer/RLV.hs:484-555</code> (the list of names), <code>src/Viewer/GUI/RLVPanel.hs:224</code>.</li>
+  </ul>
   <h2><span>10. Things OpenGirl does not do yet</span></h2>
   <ul>
     <li><strong>Mute list.</strong> OpenGirl's mute list is kept on your computer, in a file. It is not read from or written to your Second Life account. Where in our code: <code>src/Viewer/GUI/PanelState.hs:2894-2911</code>; OpenGirl has no sender for the account mute list messages.</li>
@@ -118,6 +137,7 @@
     <li>The draw distance OpenGirl reports now follows the user's setting (16 to 512 metres); it was fixed at 128.</li>
     <li>Accounts with multi-factor authentication can now log in. Where in our code: <code>src/Viewer/Login.hs:259-262</code>, <code>src/Viewer/LoginMfa.hs:73-77</code> and <code>:113-115</code>.</li>
     <li>OpenGirl now sends typing notices in instant messages, so that line has left section 8. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:4724-4749</code>.</li>
+    <li>Section 9 now lists which RLV rules OpenGirl applies and which have no effect yet.</li>
     <li>Added: the handshake flags value (section 3), the exact texture retry times (section 6), the event queue stop rules (section 6), the login settle check, teleport retries and material capabilities (section 11).</li>
   </ul>
   <h2><span>Questions</span></h2>
