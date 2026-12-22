@@ -101,13 +101,11 @@
       in Preferences &gt; Network, RLV in the RLV Status panel."</li>
     <li><strong>Chat and IM logs are on.</strong> OpenGirl keeps your local chat and IMs in its folder. To turn the daily
       logs off, see the <a href="privacy.html">privacy page</a>.</li>
-    <li><strong>Ellie (optional, not fully working yet)</strong> is a helper inside OpenGirl that talks through <em>your own</em> Claude
-      (Anthropic), Codex (OpenAI) or Gemini (Google) account. If you set her up and ask her something, what you type to
-      her and the in-world details she looks up to answer you go to that company. OpenGirl sends her no avatar IDs, yours
-      or anyone else's, and people near you go to her as "you", "avatar 1", "avatar 2" and so on, with their names only
-      on your screen. But the names of your inventory items go to her as they are, and a calling card is named after a
-      person, so other people's usernames can go to that company. What you type to her goes as you typed it. The
-      <a href="privacy.html">privacy page</a> lists what she can look up.</li>
+    <li><strong>Ellie (optional, not fully working yet)</strong> is a helper inside OpenGirl. She is an AI and answers
+      through <em>your own</em> ChatGPT account (OpenAI). If you set her up and ask her something, what you type to her
+      and what she looks up to answer you go to OpenAI. She tells you this before your first question and waits for your
+      OK. OpenGirl sends no avatar IDs and swaps the names of people it knows for "avatar 1", "avatar 2" and so on, but
+      it can miss a name it has never seen. The <a href="privacy.html">privacy page</a> lists what she can look up.</li>
     <li><strong>DJ broadcasting (optional)</strong> sends your audio to a stream server you choose. In this alpha, the
       stream password you type is sent to that server unencrypted. Don't use your Second Life password for the
       stream.</li>
@@ -232,10 +230,10 @@
   Second Life uses for objects, textures and sounds, because those are how we find a bug; we never share them.</p>
 
   <h2><span>Ellie (optional)</span></h2>
-  <p>Ellie isn't fully working yet, so expect parts of her not to work. Skip this unless you already use one of these tools. Ellie needs Node.js and the Claude Code, Codex or Gemini command-line tool installed, signed in with your own
-  account. To set her up, open the OpenGirl
-  folder (Start menu &gt; OpenGirl &gt; "OpenGirl folder") and double-click <code>setup_ellie_claude.bat</code>,
-  <code>setup_ellie_oauth.bat</code> (Codex) or <code>setup_ellie_gemini.bat</code> once.</p>
+  <p>Ellie isn't fully working yet, so expect parts of her not to work. Skip this unless you already use Codex,
+  OpenAI's command-line tool. Ellie needs Node.js and Codex installed, and your own ChatGPT account. To set her up,
+  open her window in OpenGirl and press <strong>Sign in</strong> next to ChatGPT: it opens your browser. When the
+  sign-in is finished, press <strong>Refresh</strong>. Claude and Google sign-ins are not available.</p>
 
   <h2><span>Updates</span></h2>
   <p>A newer alpha installs over this one: run its Setup. Your logins, chat and settings stay. If you clicked
