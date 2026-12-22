@@ -62,8 +62,8 @@
     <li>A <strong>development build</strong> of OpenGirl is in the folder and runs as it is. Once you have built your
       own, the Suite runs that one too.</li>
     <li><strong>Replays</strong> play a recorded session back offline: no login, no network, and identical on every
-      run, which is what makes a before-and-after comparison fair. You need a recording for it. Making your own from
-      the Suite is not ready yet; for now a command writes a small made-up one, so the tools have something to work
+      run, which is what makes a before-and-after comparison fair. You need a recording for it: make your own with
+      <strong>Record a session</strong>, or let a command write a small made-up one, so the tools have something to work
       on.</li>
     <li><strong>The tests</strong> are one command with one verdict. With no build tools it runs the tests that shipped
       with the release; with them, it tests what you built.</li>
@@ -81,10 +81,10 @@
   <div class="box">
   <p><a class="button" href="/get/suite.html">Download OpenSuite Setup</a></p>
   <dl class="facts small">
-    <dt>Version</dt><dd>OpenSuite 0.7.3-alpha, December 2026</dd>
+    <dt>Version</dt><dd>OpenSuite 0.7.3.1-alpha, December 2026</dd>
     <dt>For</dt><dd>Windows 10 or 11, 64-bit</dd>
-    <dt>Size</dt><dd>158.3 MB (158,298,584 bytes)</dd>
-    <dt>SHA-256</dt><dd><code>3618152ed3912d9d6cc1732901e8675af6df59968ce5e6e8990579a94be0f101</code></dd>
+    <dt>Size</dt><dd>158.6 MB (158,555,088 bytes)</dd>
+    <dt>SHA-256</dt><dd><code>7a48a246c42a6672cd8a622edd05a52e947727e37cec67dc5ea3eeab585743cc</code></dd>
   </dl>
   <p class="small">If Setup won't run on your PC, email <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a> and we'll help.</p>
   </div>
@@ -125,7 +125,11 @@
     <li><strong>Replay a capture</strong>: plays a recording offline, with no login and no network, when you have
       one.</li>
     <li><strong>Run tests</strong>: the project's full check. One line says PASS or FAIL.</li>
-    <li><strong>Record a session</strong>: greyed for now. Recording arrives in a coming update.</li>
+    <li><strong>Record a session</strong>: starts the OpenSuite record build, which signs in to Second Life as
+      <strong>OpenGirlDev</strong>, and records your session. Chat and IM text are emptied, and names become stand-ins.
+      Asset files are encrypted with a key Windows keeps for your account on this PC. The rest of a recording (what
+      happened, where, and which objects and asset IDs) is not encrypted. It also holds your session's access links, so
+      share it only after you log out.</li>
   </ul>
   <p>Every other button opens Claude Code in the terminal at the bottom of the Suite and runs a ready-made command, so
   you see each step and can stop it:</p>
@@ -156,10 +160,6 @@
 
   <h2><span>What we're building next</span></h2>
   <ul>
-    <li><strong>Recording</strong>, on the Record button: the asset files in a recording (textures, meshes, sounds and
-      the rest) are encrypted with a key Windows keeps for your account on this PC, and the privacy filter is always on
-      for chat, IMs and names. The rest of a recording (what happened, where, and which objects and asset IDs) is not
-      encrypted.</li>
     <li><strong>A smoother first start</strong>, so Claude Code opens without extra questions.</li>
     <li><strong>A budget mode</strong>, so the Suite keeps Claude's work small on its own when your plan is running
       low.</li>
