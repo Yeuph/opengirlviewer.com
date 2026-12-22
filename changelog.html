@@ -43,6 +43,19 @@
     <li><strong>(protocol)</strong> The version is now 0.7.3 everywhere it shows.</li>
     <li><strong>(privacy)</strong> The website now counts clicks on the "Get it" link in the "A new beta is available" line. It counts clicks only and records nothing about you. The <a href="privacy.html">privacy page</a> says exactly what is counted.</li>
   </ul>
+  <p><strong>Known issues in this version:</strong></p>
+  <ul>
+    <li>The Library is read-only, and it is hidden while you search or filter your inventory by type.</li>
+    <li>This build can't download an update by itself. It shows "A new beta is available" with a "Get it" link.</li>
+    <li>A teleport whose reply stalls can freeze the whole window.</li>
+    <li>Rare: two rigged attachments on one avatar can erase each other (one goes missing or flickers).</li>
+    <li>Sky: the horizon is too bright and the moon is the wrong size.</li>
+    <li>Avatars: a partial alpha can hide a whole body part.</li>
+    <li>The chat commands <code>/offerfriend</code> and <code>/viewnote</code> do not work in any release so far: what you type is said in nearby chat. Use the menus instead. Fixed in the next alpha.</li>
+    <li><strong>(privacy)</strong> Send logs: the log also holds the text of group invitations and item offers you received, links you clicked in chat, words you typed into group, event, place and map search, and some letters of chat lines that are not plain English letters (for Japanese or Russian that can be the text itself). The README says it holds nothing from chat; that is wrong in this version. If your Windows user name has accents or non-Latin letters, it is not blacked out in the zip. The log only leaves your PC if you send it.</li>
+    <li>AMD graphics cards: browsing the World Map for a few minutes can close the viewer. Fixed in the next alpha.</li>
+    <li>RLV: only part of the rules work, although the RLV Status panel lists more of them as active. OpenGirl does not hide your location, names or IMs when an object asks for it, and does not stop you teleporting. The full list is on the <a href="protocol.html">protocol page</a>, section 9.</li>
+  </ul>
   <h2><span>Alpha 7, update 2: v0.7.2-alpha (build df7bf737), 18 December 2026</span></h2>
   <ul>
     <li>Landmarks: every landmark has a Teleport button and shows how many people are in its region right now. The count is green when someone is there and red when nobody is, on every theme.</li>
