@@ -153,18 +153,21 @@
   to read a recording, what it reads is sent to that assistant's provider under their terms.</p>
   <ul>
     <li><strong>The privacy filter is always on.</strong> In OpenSuite's record build it can't be turned off: chat and
-      IM text are emptied, avatar names and the avatar IDs it recognises are replaced with stand-ins everywhere they
-      appear, hover text is emptied, other kept text becomes a token, and messages it doesn't know are dropped.</li>
+      IM text are emptied, avatar names and the avatar IDs it recognises are replaced with stand-ins, hover text is
+      emptied, most other text becomes a token (region names stay), and messages it doesn't know are dropped. It can
+      miss the ID of a person or a group. <strong>Correction, December 24, 2026:</strong> this page used to say that
+      stand-ins replace names and IDs everywhere they appear. The filter can miss an ID.</li>
     <li><strong>A recording holds your session's access links.</strong> It also keeps your session's temporary access
-      links (capability URLs). They name no one and are tied to that session, so share a recording only after you have
-      logged out.</li>
+      links (capability URLs). They name no one and are tied to that session, so never share a recording before you have
+      logged out, and after that only with someone you trust.</li>
     <li><strong>The asset files are encrypted, the rest is not.</strong> Every texture, mesh, animation, baked avatar
       texture, sound, material, landmark, clothing item, body part, gesture and environment setting is encrypted before
       it is written, with a key Windows keeps for your account on this PC
       (<code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>). The rest of a recording is not encrypted and anyone who
       has the file can read it: the start time, the places, what happened, the objects (their shapes, positions,
-      colours and texture and mesh IDs), the IDs of the assets, your own avatar's baked texture IDs, the exact size of
-      each encrypted asset, and a short code that is the same in every recording you make.</li>
+      colours and texture and mesh IDs), the IDs of the assets and of your inventory items and folders, your own avatar's
+      baked texture IDs, any ID of a person or a group the filter missed, the exact size of each encrypted asset, and a
+      short code that is the same in every recording you make.</li>
     <li><strong>What the encryption does and doesn't do.</strong> Copying a recording to another PC or Windows account
       doesn't hand over the asset files: it plays back without them and says how many were missing. But the recording
       lists the asset IDs, and most assets can be downloaded from Second Life by ID. Any program running as you, and
