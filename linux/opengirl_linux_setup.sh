@@ -498,6 +498,8 @@ export BABYGIRL_HANGWD_DIR="\$OPENGIRL_HANGWD_DIR"
 # Ctrl+Shift+O (a developer dump) is switched off: in a busy region it can freeze OpenGirl for over a minute.
 export OPENGIRL_ORACLE_CHORD=0
 export BABYGIRL_ORACLE_CHORD=0
+# On Linux, updates come from the setup script: OpenGirl may say that a newer version is out, but downloads nothing.
+export OPENGIRL_AUTOUPDATE=0
 # The per-frame occlusion check line is for test runs only. A value you set yourself is kept (the new name wins).
 if [ -z "\${OPENGIRL_HIZNP:-}" ] && [ -n "\${BABYGIRL_HIZNP:-}" ]; then OPENGIRL_HIZNP=\$BABYGIRL_HIZNP; fi
 export OPENGIRL_HIZNP="\${OPENGIRL_HIZNP:-0}"
