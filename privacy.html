@@ -166,7 +166,8 @@
     <li><strong>The asset files are encrypted, the rest is not.</strong> Every texture, mesh, animation, baked avatar
       texture, sound, material, landmark, clothing item, body part, gesture and environment setting is encrypted before
       it is written, with a key Windows keeps for your account on this PC
-      (<code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>). The rest of a recording is not encrypted and anyone who
+      (<code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>,
+      or <code>%LOCALAPPDATA%\Babygirl\capture_seal.key</code> if only that older folder exists). The rest of a recording is not encrypted and anyone who
       has the file can read it: the start time, the places, what happened, the objects (their shapes, positions,
       colours and texture and mesh IDs), the IDs of the assets and of your inventory items and folders, your own avatar's
       baked texture IDs, any ID of a person or a group the filter missed, the exact size of each encrypted asset, and a
@@ -179,7 +180,8 @@
     <li><strong>No key, no recording.</strong> If Windows can't open or make the key, nothing is recorded; it never
       records the assets unencrypted instead.</li>
     <li><strong>The key, and deleting it.</strong> The key is the file
-      <code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>. Uninstalling OpenSuite keeps it, so a reinstall can still
+      <code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>
+      (or <code>%LOCALAPPDATA%\Babygirl\capture_seal.key</code> if only that older folder exists). Uninstalling OpenSuite keeps it, so a reinstall can still
       open your old recordings. If you also delete your recordings when uninstalling (or uninstall with
       <code>/PURGE=1</code>), the key is deleted too, and the assets in any copies of your recordings can no longer be
       opened. To delete it yourself, close OpenSuite and delete that file; the next recording makes a new key.</li>
