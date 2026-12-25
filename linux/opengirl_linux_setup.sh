@@ -521,7 +521,7 @@ echo "[START HERE] opengirl.exe exited with code \$RC" >> "\$LOG"
 if [ "\$RC" -ne 0 ]; then
   MSG="OpenGirl closed with an error (code \$RC)."
   if [ "\$RC" -eq 222 ]; then MSG="\$MSG Your graphics driver stopped responding."; fi
-  MSG="\$MSG Please send this log to support@opengirlviewer.com or the OpenGirl Official Discord: \$PWD/\$LOG"
+  MSG="\$MSG Please send this log to support@opengirlviewer.com: \$PWD/\$LOG"
   echo "\$MSG" >&2
   if command -v notify-send >/dev/null; then notify-send "OpenGirl" "\$MSG" || true; fi
 fi
