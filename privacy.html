@@ -71,8 +71,10 @@
     <li><strong>Chat and IM logs, on by default:</strong> a chat log and IM logs for each day, plus the chat and IM
       history shown in OpenGirl's chat windows, saved when you log out. To stop the daily logs, close OpenGirl, open
       <code>preferences.txt</code> in its folder and change <code>ChatLogEnabled=True</code> to
-      <code>ChatLogEnabled=False</code>. That stops only the daily logs. The history saved when you log out stays on.</li>
-    <li>Your settings, muted people, outfits and landmarks.</li>
+      <code>ChatLogEnabled=False</code>. That stops only the daily logs. The history saved when you log out stays on.
+      Messages sent while you were away are also kept as raw copies in <code>offline_messages_raw</code>, normally until
+      you log out.</li>
+    <li>Your settings, muted people, outfits and landmarks, and a copy of a body shape you changed but did not save.</li>
     <li>A cache of what you've seen in-world. It stops at 35 GB.</li>
     <li>OpenGirl's logs, in the <code>logs</code> folder. Besides your own name and places, they can hold other people's
       names and avatar IDs (for example someone who sent you a group invitation, or whose profile you opened) and the
@@ -99,19 +101,26 @@
   <h3>Automatic</h3>
   <ul>
     <li><strong>Update check, only if you allow it.</strong> The first time you log in, the "Before you start" window
-      asks "Check opengirlviewer.com for updates and download them?", with no answer picked for you. Until you click
+      asks "Check opengirlviewer.com for updates, download and install them?", with no answer picked for you. Until you click
       <strong>Yes, check for updates</strong>, OpenGirl makes no update check at all. After a Yes, from the next time
       you start OpenGirl, it makes one plain request each time it starts for
-      <code>https://babygirlviewer.com/beta/manifest.json</code>. It sends no ID, no version and no cookie; our web
-      hosts (GitHub and Cloudflare) see your IP address, as for any visit to this site. If that file names a newer
-      OpenGirl, OpenGirl downloads the installer from the address the file gives, into
-      <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before). This alpha never runs a downloaded installer; you install updates
-      yourself. Unticking "Check opengirlviewer.com for updates and download them" in Preferences &gt; Network stops
-      the check and the downloads.</li>
+      <code>https://opengirlviewer.com/update/v1/manifest.json</code> (versions before v0.7.4: <code>https://babygirlviewer.com/beta/manifest.json</code>).
+      It sends no ID, no version and no cookie; our web hosts (GitHub and Cloudflare) see your IP address, as for any
+      visit to this site. If that file names a newer OpenGirl, OpenGirl downloads the installer from GitHub, which then
+      sees your IP address too, into
+      <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before).
+      It checks the size, the SHA-256 and our signature, and deletes the file if one of them is wrong.
+      <strong>From v0.7.4 on, that Yes also lets OpenGirl install the update by itself the next time you start it.</strong> Nothing is
+      installed while you are logged in. If you cancel an update, or it fails twice, it waits until you click "Install
+      update now" at the login screen. If you said Yes in an older version, OpenGirl keeps checking and downloading, asks you
+      once more, and until you answer it installs only when you click. Versions before v0.7.4 only download the
+      installer or show a link; they never run it.
+      To change your answer, use the checkbox "Check opengirlviewer.com for updates, download and install them" in Preferences &gt; Network:
+      unticking it stops the check, the downloads and the installs.</li>
     <li><strong>Parcel music</strong> is on when you first start OpenGirl. When you arrive on land that has a music
       stream, OpenGirl connects to it. That stream is run by whoever set it up, and they can see your IP address.
-      Clicking <strong>MUS</strong> on the menu bar mutes it (OpenGirl remembers), but the stream can keep running
-      silently in the background.</li>
+      Clicking <strong>Music</strong> on the menu bar switches it off and disconnects from that server (OpenGirl
+      remembers).</li>
   </ul>
   <h3>Only when you use them</h3>
   <ul>
@@ -142,12 +151,14 @@
   <h2><span>Logs you send us</span></h2>
   <p>"Send OpenGirl logs" (in the Start menu) makes a zip on your Desktop. Nothing is sent until you send it yourself.
   It holds OpenGirl's logs, your settings file, and your PC's basic specs (Windows version, graphics card, CPU, memory,
-  free disk space). The logs show your own Second Life name, the places you visited (region names, and the web addresses of music streams on land you visited), the network addresses of the Second
-  Life servers you used, and folder paths on your PC. They can contain names and IDs of people near you, some
-  chat text, the text of group invitations and item offers you received, links you clicked in chat, and words you searched for. Many of those names and IDs are replaced with short tags (like name#3f2a or av#3f2a), but not all. Your Windows user folder is replaced with
-  &lt;user&gt;, and session keys and password fields with &lt;redacted&gt;.
-  The zip never holds your password. The logs keep the ID codes Second Life uses for objects,
-  textures and sounds, because those are how we find a bug; we never share them. We use the zip only to fix bugs. Please email it
+  free disk space). The logs show the places you visited (region names, and the server names of music streams on land you visited),
+  the network addresses of the Second Life servers you used, and folder paths on your PC. They can contain names and IDs of
+  people near you, some chat text, the text of group invitations and item offers you received, links you clicked in chat, and
+  words you searched for. Many of those names and IDs, yours too, are replaced with short tags (like name#3f2a or av#3f2a),
+  but not all. Your Windows user folder is replaced with &lt;user&gt;, and session keys and password fields with &lt;redacted&gt;.
+  The zip never holds your password. The logs keep the ID codes of textures, materials, meshes, sounds
+  and animations, and of a few objects (like your own HUDs), because those are how we find a bug; we never share them.
+  The others are replaced with tags (like &lt;id1&gt;), but maybe not all. Versions before 0.7.4 also keep the ID codes of all objects. We use the zip only to fix bugs. Please email it
   to <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a> and don't post it in public, on Discord for example.
   <strong>Correction, December 25, 2026:</strong> this page used to say that all names and avatar IDs of other people are
   replaced, and that the zip never holds chat. That was wrong.</p>
@@ -196,11 +207,15 @@
   </ul>
 
   <h2><span>Uninstalling</span></h2>
-  <p>By default the uninstaller deletes everything OpenGirl saved: the program, its cache and logs, your saved logins,
-  chat and IM history and settings, Ellie's sign-ins, your panel layout and the sound cache. To keep your settings and
-  chat history, tick "Keep my settings and chat history" when it asks; closing that question without clicking OK also
-  keeps them. If you installed OpenGirl into a folder that holds other things too, it never empties that folder and says
-  so. It leaves <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before) behind; delete it yourself if you want it gone.</p>
+  <p>The uninstaller removes the program, its cache and logs, and the update folder (<code>%LOCALAPPDATA%\OpenGirl\updates</code>, or
+  <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before; it can hold a downloaded installer).
+  Your settings, saved logins, chat and IM history, Ellie's sign-ins, your panel layout and the sound cache stay on
+  your PC. So do shape changes in <strong>My avatar</strong> that you have not saved, and its copies of your older
+  shapes. To delete those too, untick <strong>Keep my settings, logins and chat history</strong> when it asks:
+  then everything in the OpenGirl folder is deleted, also files you put there. Shapes in your inventory stay. If you installed OpenGirl into a folder
+  that holds other things too, it never empties that folder and says so.
+  Before v0.7.4 the box was not ticked, so uninstalling an older version deletes all of this unless you tick it.
+  If you give this PC away or share it, untick the box: your saved logins stay on it otherwise.</p>
 
   <h2><span>This website</span></h2>
   <p>This site sets no cookies. GitHub hosts it and sees normal server data, such as IP addresses. Each page loads one small script from Cloudflare Web Analytics, which tells Cloudflare the page address, the page you came from, your country, your browser type and how fast the page loaded. Cloudflare says it uses no cookies or local storage for this, does not fingerprint visitors, and keeps no part of your IP address. We see only totals: how many times each page was loaded, and from which countries and sites.

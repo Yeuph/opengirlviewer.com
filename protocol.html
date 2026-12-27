@@ -30,13 +30,13 @@
 
 <main id="main" class="wrap">
   <h1>Where OpenGirl departs from the Second Life protocol</h1>
-  <p>OpenGirl talks to Second Life with the same protocol any Second Life viewer uses: the login call, the UDP message system and its public message template, the capabilities (HTTPS) system, and the event queue. It was written from the public protocol documentation.</p>
+  <p>OpenGirl talks to Second Life with the same protocol any Second Life viewer uses: the login call, the UDP message system and its public message template, the capabilities (HTTPS) system, and the event queue. It follows the public protocol documentation and, where that is silent, Linden Lab's open source viewer.</p>
   <p>This page lists the places where OpenGirl does something different from what that documentation describes, or does less. It is updated with every release that changes any of them (see the changelog, <a href="changelog.html">opengirlviewer.com/changelog.html</a>).</p>
   <p>Nothing on this list hides who or what OpenGirl is, and nothing on it is meant to get around a limit that Second Life sets.</p>
-  <p>Every item says where it lives in OpenGirl's own source code, as <code>file:line</code> in the v0.7.2-alpha source (<a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>).</p>
+  <p>Every item says where it lives in OpenGirl's own source code, as <code>file:line</code> in the v0.7.2-alpha source, unless the item names a newer one (<a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>).</p>
   <h2><span>1. How OpenGirl identifies itself</span></h2>
   <ul>
-    <li>OpenGirl logs in with the channel name <code>OpenGirl</code>, and its version field is that channel name followed by the release number (<code>OpenGirl 0.7.2.N</code>, where N is the commit count of the build). Each release has its own number. Where in our code: <code>app/OpenGirl.hs:4071-4073</code>, <code>src/Viewer/Login.hs:268-269</code>.</li>
+    <li>OpenGirl logs in with the channel name <code>OpenGirl</code>, and its version field is that channel name followed by the release number (<code>OpenGirl 0.7.4.N</code> for v0.7.4, where N is the commit count of the build). Each release has its own number. Where in our code: <code>app/OpenGirl.hs:4071-4073</code>, <code>src/Viewer/Login.hs:268-269</code>.</li>
     <li>The network card address (<code>mac</code>) and the disk identifier (<code>id0</code>) are sent as the login call expects them: hashed, as 32 lowercase hex characters, never the raw value and never zeros. OpenGirl does not disguise or replace them. Where in our code: <code>src/Viewer/LoginMachine.hs:3-9</code>, <code>src/Viewer/Login.hs:274-275</code>.</li>
     <li>If one of them cannot be read on a computer, OpenGirl hashes the next most stable fact it can read about that computer instead (the system volume serial, then the network address, then the computer name). It never sends an empty or made-up value. Where in our code: <code>src/Viewer/LoginMachine.hs:183-212</code>, and <code>:142-159</code> if the whole check fails.</li>
     <li>When a script asks for the viewer's RLV version (see section 9), the answer names OpenGirl: <code>RestrainedLove viewer v3.4.1 (OpenGirl)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
@@ -96,31 +96,32 @@
   <p>Messages OpenGirl does not understand are counted and ignored; it never answers them. Where in our code: <code>src/Viewer/UdpCircuit.hs:980</code>, <code>:1059</code>, <code>:1069</code>.</p>
   <h2><span>9. RLV</span></h2>
   <p>OpenGirl implements part of the RLV scripting interface, which lets objects the user wears or owns restrict or drive parts of the user's own viewer. Commands arrive as the interface describes, and OpenGirl answers version queries in that interface's own format, naming OpenGirl (see section 1). RLV only ever affects the viewer of the person using it. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</p>
-  <p>The rest of this section describes v0.7.3-alpha, and its <code>file:line</code> references are to the v0.7.3-alpha source.</p>
+  <p>The rest of this section describes v0.7.4-alpha, and its <code>file:line</code> references are to the v0.7.4-alpha source. The full list of rules, each marked as applied or not, is one table in our code: <code>src/Viewer/RLVState.hs:210</code>.</p>
   <p><strong>Rules that work:</strong></p>
   <ul>
-    <li>Sitting and standing up: <code>sit</code> and <code>unsit</code> stop the user's own sitting and standing; <code>sittp</code> limits only sits that an object forces, not the user's own. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:326-342</code>, <code>src/Viewer/RLVLocks.hs:291-306</code>.</li>
-    <li>Sending local chat: <code>sendchat</code>, <code>chatshout</code>, <code>chatnormal</code>, <code>chatwhisper</code> and <code>redirchat</code>. Emotes (<code>/me</code>) and other channels are not limited. Where in our code: <code>src/Viewer/RLVState.hs:602-612</code>.</li>
-    <li>Wearing, taking off and detaching: <code>detach</code>, <code>addattach</code>, <code>remattach</code>, <code>addoutfit</code> and <code>remoutfit</code>. Where in our code: <code>src/Viewer/RLVLocks.hs:149-151</code> and <code>:376-436</code>.</li>
+    <li>Sitting and standing up: <code>sit</code> and <code>unsit</code> stop the user's own sitting and standing. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:386</code>.</li>
+    <li>Sending local chat: <code>sendchat</code>, <code>chatshout</code>, <code>chatnormal</code>, <code>chatwhisper</code> and <code>redirchat</code>. Emotes (<code>/me</code>) and other channels are not limited. Where in our code: <code>src/Viewer/RLVState.hs:657</code>.</li>
+    <li>Wearing, taking off and detaching: <code>detach</code>, <code>addattach</code>, <code>remattach</code>, <code>addoutfit</code> and <code>remoutfit</code>. Where in our code: <code>src/Viewer/RLVLocks.hs:150</code> and <code>src/Viewer/RLVLocks.hs:377</code>.</li>
   </ul>
-  <p><strong>Rules that have no effect yet.</strong> OpenGirl accepts these and lists them in the RLV Status panel as if they were active, but nothing in the viewer obeys them. Where in our code: the panel texts are in <code>src/Viewer/GUI/RLVPanel.hs:198-224</code>; no code outside the RLV files checks these rules.</p>
+  <p><strong>Rules that have no effect yet.</strong> OpenGirl accepts these, and the RLV Status panel lists them as asked for, not applied. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:94</code>.</p>
   <ul>
-    <li><code>tploc</code>, <code>tplure</code>, <code>tplm</code>: teleporting to a place, by an offer from someone, or to a landmark is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:199-201</code>.</li>
-    <li><code>sendim</code>, <code>recvim</code>: sending and receiving IMs is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:205-206</code>.</li>
-    <li><code>recvchat</code>: incoming local chat is not hidden. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:215</code>.</li>
-    <li><code>shownames</code>, <code>showloc</code>: names and the user's location are not hidden. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:207-208</code>.</li>
-    <li><code>showinv</code>, <code>showworldmap</code>, <code>showminimap</code>: the inventory, the world map and the minimap stay available. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:212</code>, <code>:218-219</code>.</li>
-    <li><code>fartouch</code>: touching from far away is not limited. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:211</code>.</li>
-    <li><code>fly</code>: flying is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:213</code>.</li>
-    <li><code>edit</code>, <code>rez</code>: editing and rezzing objects is not blocked. Where in our code: <code>src/Viewer/GUI/RLVPanel.hs:216-217</code>.</li>
-    <li>Also without effect; the panel shows them only as "Restricted:" and the name: <code>tprequest</code>, <code>startim</code>, <code>recvemote</code>, <code>shownametags</code>, <code>showhovertextall</code>, <code>showhovertextworld</code>, <code>showhovertexthud</code>, <code>viewnote</code>, <code>viewscript</code>, <code>viewtexture</code>, <code>touchfar</code>, <code>touchall</code>, <code>touchthis</code>, <code>touchme</code>, <code>temprun</code>, <code>alwaysrun</code>, <code>camunlock</code>, <code>setcam_avdistmax</code>, <code>setcam_avdistmin</code>, <code>setenv</code>, <code>setdebug</code>, <code>editobj</code>, <code>rediremote</code>. The same goes for any other RLV rule that is not named under "Rules that work". Where in our code: <code>src/Viewer/RLV.hs:484-555</code> (the list of names), <code>src/Viewer/GUI/RLVPanel.hs:224</code>.</li>
+    <li><code>tploc</code>, <code>tplure</code>, <code>tplm</code>: teleporting to a place, by an offer from someone, or to a landmark is not blocked.</li>
+    <li><code>sittp</code>: the user's own sits on far objects are not limited. Only a sit that an object forces is. Where in our code: <code>src/Viewer/RLVLocks.hs:291</code>.</li>
+    <li><code>sendim</code>, <code>recvim</code>: sending and receiving IMs is not blocked.</li>
+    <li><code>recvchat</code>: incoming local chat is not hidden.</li>
+    <li><code>shownames</code>, <code>showloc</code>: names and the user's location are not hidden.</li>
+    <li><code>showinv</code>, <code>showworldmap</code>, <code>showminimap</code>: the inventory, the world map and the minimap stay available.</li>
+    <li><code>fartouch</code>: touching from far away is not limited.</li>
+    <li><code>fly</code>: flying is not blocked.</li>
+    <li><code>edit</code>, <code>rez</code>: editing and rezzing objects is not blocked.</li>
+    <li>Every other RLV rule that is not named under "Rules that work".</li>
   </ul>
   <h2><span>10. Things OpenGirl does not do yet</span></h2>
   <ul>
-    <li><strong>Mute list.</strong> OpenGirl's mute list is kept on your computer, in a file. It is not read from or written to your Second Life account. Where in our code: <code>src/Viewer/GUI/PanelState.hs:2894-2911</code>; OpenGirl has no sender for the account mute list messages.</li>
+    <li><strong>Mute list.</strong> OpenGirl reads your account's block list once per login, and adds or removes the people you mute or unmute. Your own mutes are also kept in a file on this PC. Other kinds of blocks (objects, groups) can't be added or removed in OpenGirl yet. Where in our code (v0.7.4-alpha): <code>src/Viewer/UdpCircuit.hs:6679</code>, <code>src/Viewer/UdpCircuit.hs:6693</code>, <code>src/Viewer/GUI/PanelState.hs:3045</code>.</li>
     <li><strong>Appearance.</strong> OpenGirl relies on the server to bake avatar textures. It never bakes or uploads them itself. Where in our code: no baked-texture upload exists in OpenGirl's source or in its capability list (<code>app/OpenGirl.hs:4085-4130</code>).</li>
     <li><strong>Voice.</strong> Voice chat is not connected in current builds: the voice connection functions do nothing yet. Where in our code: <code>src/Viewer/VoiceFFI.hs:2-6</code> and <code>:113-115</code>.</li>
-    <li><strong>Uploads.</strong> The only asset OpenGirl can upload is a mesh model, through the standard upload capability. Where in our code: <code>src/Viewer/Mesh/Upload.hs:230-234</code>, started from <code>src/Viewer/Frame/UIEventTail.hs:173-183</code> (the only use of that capability).</li>
+    <li><strong>Uploads.</strong> OpenGirl can't upload models, textures, sounds or animations yet. It can save your body shape, over the older UDP upload messages. Where in our code (v0.7.4-alpha): the model upload is switched off at <code>src/Viewer/Mesh/Upload.hs:243</code>.</li>
   </ul>
   <h2><span>11. Extra requests OpenGirl makes</span></h2>
   <p><strong>Interest list refreshes.</strong> OpenGirl asks the region to refresh what it is sending (the interest list capability, a POST in its default mode) at fixed points:</p>

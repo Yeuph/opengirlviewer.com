@@ -77,15 +77,20 @@
       you run under your own Windows account could ask Windows to open it, so don't share or upload that folder.</li>
     <li><strong>OpenGirl asks before it checks for updates.</strong> The first time you log in, a window titled
       <strong>"Before you start"</strong> says "Two questions before you start. Nothing here is turned on until you say
-      yes." The first question is <strong>"Check opengirlviewer.com for updates and download them?"</strong>, with the
+      yes." The first question is <strong>"Check opengirlviewer.com for updates, download and install them?"</strong>, with the
       buttons <strong>Yes, check for updates</strong> and <strong>No, don't check</strong>; no answer is picked for you.
       Until you click Yes, OpenGirl makes no update check at all. After a Yes, from the next time you start OpenGirl,
       it asks <code>opengirlviewer.com</code> for a small update file each time it starts (a plain request with no ID,
       version or cookie; our web hosts see your IP address). If that file names a newer OpenGirl, OpenGirl downloads its
-      installer into <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before). This alpha never runs a downloaded installer: it
-      shows a line with a link to this page, and you install the update yourself. To change your answer, use the
-      checkbox "Check opengirlviewer.com for updates and download them" in Preferences &gt; Network: unticking it stops
-      the check and the downloads.</li>
+      installer from GitHub into <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before).
+      It checks the size, the SHA-256 and our signature, and deletes the file if one of them is wrong.
+      <strong>From v0.7.4 on, that Yes also lets OpenGirl install the update by itself the next time you start it.</strong> Nothing is
+      installed while you are logged in. If you cancel an update, or it fails twice, it waits until you click "Install
+      update now" at the login screen. If you said Yes in an older version, OpenGirl keeps checking and downloading, asks you
+      once more, and until you answer it installs only when you click. Versions before v0.7.4 only download the
+      installer or show a link; they never run it.
+      To change your answer, use the checkbox "Check opengirlviewer.com for updates, download and install them" in Preferences &gt; Network:
+      unticking it stops the check, the downloads and the installs.</li>
     <li><strong>Each build stops working after a while.</strong> A OpenGirl build works for 90 days from the day it was
       built. In its last 14 days, and for 14 days of grace after that, it shows a short line at login. After the grace
       period it refuses to start and points you to this page. The update file on our site can also retire a build
@@ -93,8 +98,8 @@
     <li><strong>RLV is off until you say Yes.</strong> OpenGirl supports part of RLV (RestrainedLove): scripted objects you wear
       or sit on can restrict and control your viewer, for example keep you seated, limit your local chat, or take clothes
       off your avatar. <strong>This alpha applies only part of the rules:</strong> the ones for sitting and standing up,
-      for sending local chat, and for wearing, taking off and detaching things. The others have no effect yet, even though
-      the RLV Status panel lists them as active: OpenGirl does not hide your location, names or IMs when an object asks
+      for sending local chat, and for wearing, taking off and detaching things. The others have no effect yet, and the
+      RLV Status panel lists them as asked for, not applied: OpenGirl does not hide your location, names or IMs when an object asks
       for it, and does not stop you teleporting. The full list is on the
       <a href="protocol.html">protocol page</a>, section 9. The second question in the "Before you start" window is <strong>"Turn on RLV? Scripted items
       (collars, HUDs) can then restrict your viewer, and RLV tells them it is running."</strong>, with the buttons
@@ -114,9 +119,9 @@
       stream password you type is sent to that server unencrypted. Don't use your Second Life password for the
       stream.</li>
     <li><strong>Sound and music start on.</strong> When you arrive on land that has a music stream, OpenGirl plays it,
-      and whoever runs that stream can see your IP address. Click <strong>SND</strong> (sounds) or <strong>MUS</strong>
-      (parcel music) on the menu bar to mute them; OpenGirl remembers. Switching music off only mutes it: the stream
-      can keep running silently.</li>
+      and whoever runs that stream can see your IP address. Click <strong>Sound</strong> or
+      <strong>Music</strong> on the menu bar to switch them off; OpenGirl remembers. Music off
+      disconnects from the land's music server.</li>
   </ul>
 
   <h3>Not in OpenGirl yet</h3>
@@ -128,7 +133,7 @@
       shape, textures or permissions, or link objects.</li>
     <li>Editing scripts.</li>
     <li>Buying objects that are for sale.</li>
-    <li>Uploads other than mesh models: no texture, sound or animation uploads.</li>
+    <li>Uploads: no models, textures, sounds or animations. "Upload a model" only checks a model.</li>
   </ul>
 
   <h3>Content notice</h3>
@@ -173,12 +178,11 @@
     <li>A glass floor on some builds can show as a solid gray panel (seen on one ship); under investigation.</li>
     <li>Some makeup layers on avatar faces (e.g. blush) show as pixelated blocks instead of a soft blend.</li>
     <li>In crowds, avatars you haven't looked at yet can take a moment to appear the first time you turn toward them. Avatars you've already seen stay loaded when you look away.</li>
-    <li>In some places a shiny floor can switch between its sharp, shiny look and a flat, blurry one. A fix is coming in the next update.</li>
+    <li>In some places a shiny floor can switch between its sharp, shiny look and a flat, blurry one.</li>
   </ul>
   <p><strong>People, chat and inventory</strong></p>
   <ul>
-    <li>Accepting a friendship offer inside OpenGirl may not stick. Accept it in another viewer for now.</li>
-    <li>Group chat started from the Groups panel may not reach the group. Reply in a group chat someone else started.</li>
+    <li>Accepting a friendship offer that was made while you were offline may not stick. If it doesn't, accept it in another viewer.</li>
     <li>Giving an item to another person hasn't been tested between two accounts yet. If it doesn't arrive, tell us, and give it from another viewer for now.</li>
     <li>Landmark links inside the Landmarks folder are not shown.</li>
     <li>Favorites can't be pinned from the Landmarks panel yet.</li>
@@ -188,9 +192,9 @@
   <div class="box">
   <p><a class="button" href="/get/setup.html">Download OpenGirl Setup</a></p>
   <dl class="facts small">
-    <dt>Version</dt><dd>Alpha 7 (v0.7.3-alpha), December 2026</dd>
-    <dt>Size</dt><dd>46.9 MB (46,904,640 bytes)</dd>
-    <dt>SHA-256</dt><dd><code>5219d5087b044bfa55566e99016ea5f224639186c66b5d31cfed0f88faa930f7</code></dd>
+    <dt>Version</dt><dd>Alpha 7 (v0.7.4-alpha), December 2026</dd>
+    <dt>Size</dt><dd>49.4 MB (49,358,880 bytes)</dd>
+    <dt>SHA-256</dt><dd><code>df8841c0e9423a4ffb17c70d37ae0c056d28d56da57a4761127bc3835eb19a96</code></dd>
   </dl>
   <p class="small">If Setup won't run on your PC, email <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a> and we'll help.</p>
   <p class="small">The open-source software inside OpenGirl, with its licences: <a href="credits.html">credits</a>.</p>
@@ -228,12 +232,14 @@
   memory, free disk space). The logs show your own Second Life name, the places you visited, the Second Life servers you
   used, and folder paths on your PC. They can contain names and IDs of people near
   you, and some chat text. Your Windows user folder is replaced with &lt;user&gt;, and session
-  keys and password fields with &lt;redacted&gt;. The zip never holds your password. The logs keep the ID codes
-  Second Life uses for objects, textures and sounds, because those are how we find a bug; we never share them.</p>
+  keys and password fields with &lt;redacted&gt;. The zip never holds your password. The logs keep the ID codes of textures, materials, meshes, sounds
+  and animations, and of a few objects (like your own HUDs), because those are how we find a bug; we never share them.
+  The others are replaced with tags (like &lt;id1&gt;), but maybe not all. Versions before 0.7.4 also keep the ID codes of all objects.</p>
 
   <h2><span>Ellie (optional)</span></h2>
   <p>Ellie isn't fully working yet, so expect parts of her not to work. Skip this unless you already use Codex,
-  OpenAI's command-line tool. Ellie needs Node.js and Codex installed, and your own ChatGPT account. To set her up,
+  OpenAI's command-line tool. Ellie needs Node.js, Codex and your own ChatGPT account. If one of the two
+  programs is missing, press <strong>Install</strong> in her window: it asks before it installs each one. To set her up,
   open her window in OpenGirl and press <strong>Sign in</strong> next to ChatGPT: it opens your browser. When the
   sign-in is finished, press <strong>Refresh</strong>. Claude and Google sign-ins are not available.</p>
 
@@ -243,13 +249,14 @@
   you install" above).</p>
 
   <h2><span>Uninstall</span></h2>
-  <p>Start menu &gt; OpenGirl &gt; <strong>Uninstall OpenGirl</strong> (or Windows Settings &gt; Apps). By default it
-  deletes everything OpenGirl saved: the program, its cache and logs, your saved logins, chat and IM history and
-  settings, Ellie's sign-ins, your panel layout and the sound cache, and the update folder
-  (<code>%LOCALAPPDATA%\OpenGirl\updates</code>, or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before; it can hold a downloaded installer). To keep your settings and chat
-  history, tick <strong>Keep my settings and chat history</strong> when it asks; closing that question without clicking
-  OK also keeps them. If you installed OpenGirl into a folder that holds other things too, it never empties that folder
-  and says so.</p>
+  <p>Start menu &gt; OpenGirl &gt; <strong>Uninstall OpenGirl</strong> (or Windows Settings &gt; Apps). It removes the program, its cache and logs, and the update folder (<code>%LOCALAPPDATA%\OpenGirl\updates</code>, or
+  <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before; it can hold a downloaded installer).
+  Your settings, saved logins, chat and IM history, Ellie's sign-ins, your panel layout and the sound cache stay on
+  your PC. So do shape changes in <strong>My avatar</strong> that you have not saved, and its copies of your older
+  shapes. To delete those too, untick <strong>Keep my settings, logins and chat history</strong> when it asks:
+  then everything in the OpenGirl folder is deleted, also files you put there. Shapes in your inventory stay. If you installed OpenGirl into a folder
+  that holds other things too, it never empties that folder and says so.
+  Before v0.7.4 the box was not ticked, so uninstalling an older version deletes all of this unless you tick it.</p>
 </main>
 
 <footer class="site">

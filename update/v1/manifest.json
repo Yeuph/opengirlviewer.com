@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "newest": {
+    "version": "2026.12.26.12.47",
+    "installer_url": "https://github.com/opengirlviewer/releases/releases/download/v0.7.4-alpha/OpenGirl-Setup-v0.7.4-alpha.exe",
+    "sha256": "df8841c0e9423a4ffb17c70d37ae0c056d28d56da57a4761127bc3835eb19a96",
+    "size": 49358880,
+    "notes": "v0.7.4-alpha",
+    "notes_url": "https://opengirlviewer.com/changelog.html"
+  },
+  "download_page": "https://babygirlviewer.com/dl/update/page"
+}

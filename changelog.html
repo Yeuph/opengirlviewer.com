@@ -33,6 +33,256 @@
   <p class="muted small">OpenGirl was called Babygirl Viewer until December 2026.</p>
   <p>What changed in each public release of OpenGirl, newest first, in plain words. Changes to what OpenGirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where OpenGirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">opengirlviewer.com/protocol.html</a>.</p>
   <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one OpenGirl shows on its login screen and in About, and sends when it logs in.</p>
+  <h2><span>Alpha 7, update 4: v0.7.4-alpha (build 8a92794e), 27 December 2026</span></h2>
+  <p><strong>Please read first</strong></p>
+  <ul>
+    <li><strong>(protocol)</strong> Privacy: <code>/editright</code> gave a friend the right to see you on the map instead of the right to edit your objects, and <code>/mapright</code> switched whether they see you online. The letters M and E in the Friends list were wrong in the same way. Both commands now switch the right they are named after, need the full name, and say in Chat what they did. If you used either one, please look at your friends' letters in the Friends list and switch back what you didn't want.</li>
+    <li>Commands with a name (<code>/eject</code>, <code>/mute</code>, <code>/pay</code>, <code>/im</code> and others) took the first person in the list who fitted. Now they need one clear person: if several fit, nothing happens and Chat shows who they are.</li>
+    <li><code>/eject</code> is sent at once, without asking, also on part of a name, if exactly one person fits. The answer stands only in the Console. Type the full name to be sure.</li>
+  </ul>
+  <p><strong>Avatars and outfits</strong></p>
+  <ul>
+    <li><strong>(protocol)</strong> New: "My avatar" (Avatar menu, the last entry): change your body and face with sliders, see it on yourself at once, and save it so that everyone sees it.</li>
+    <li>In crowded places, avatars get graphics memory first. Textures give way to them, by distance.</li>
+    <li>On AMD graphics, your own avatar's textures get sharp. Before, many stayed blurry until you logged out.</li>
+    <li>Avatar standing height is now worked out the same way as in the Second Life viewer. A few people may still stand too high or too low, mostly on slopes or with some mesh bodies.</li>
+    <li>Some men had arms and chests that were too thin.</li>
+    <li><strong>(protocol)</strong> Wear on an outfit that holds a gesture or a deleted thing now takes the old outfit off. It used to add the new things only.</li>
+    <li><strong>(protocol)</strong> Wear takes nothing off before all the new things are on. If the server confirms only a part of them, nothing comes off, and the Console tells you to try again.</li>
+    <li>Clothing layers keep their order when you save or wear an outfit.</li>
+    <li><strong>(protocol)</strong> After you wear or save an outfit in OpenGirl, other viewers show the right outfit name, and their Save button writes into the right outfit.</li>
+    <li>What you take off disappears at once. Before, it could stay visible until your next teleport.</li>
+    <li>HUDs hang where other viewers hang them: on the corner or edge they were attached to, at every window size. HUDs you moved in OpenGirl stay where you see them. A HUD you drag snaps to the edge of the window only from 20 pixels away. Before, it jumped from 300.</li>
+    <li>HUDs with very many parts are drawn completely.</li>
+    <li>"Detach" in the menu of a worn thing or a HUD works again. Before, a click on it did nothing.</li>
+  </ul>
+  <p><strong>Water and world</strong></p>
+  <ul>
+    <li>The sea mirrors the colors of the sky you really see (Standard water leaves out the clouds). Before, it was far too bright: milky white at noon, much too light at sunset.</li>
+    <li>A region's or parcel's own water settings are obeyed: colour, clearness, waves, and their changes over the day. Before, every region got the default water.</li>
+    <li>Waves move at the same speed at every frame rate. Before, they ran twice as fast at 144 frames per second.</li>
+    <li>New setting in Advanced Graphics: Water quality, Standard or High. High mirrors the hills, houses and boats in view, has clear shallows, foam at the shore, finer waves, and a proper view under water. It costs more, so Standard stays the start value.</li>
+    <li>If a region's owner put in their own wave picture, the waves use it.</li>
+    <li>There should be no more thin wall in the ground along the north and east border of a region (it was seen through the sea where the floor is deep, and on land as a cliff).</li>
+    <li>Objects with PBR materials in the world are now lit from the correct side. Many of them were far too dark.</li>
+    <li>Looking around on the World Map for a long time should no longer crash the viewer on AMD graphics cards.</li>
+    <li>After a long stop, for example when your PC wakes up from sleep or is short of memory, OpenGirl should no longer freeze for good.</li>
+    <li>The ground shows its four pictures where Second Life puts them. (Ground made of PBR materials is not covered yet.)</li>
+    <li>The sun and the colors of the sky now follow the region's day in small, even steps. Before, in many regions they stood still for two minutes and then jumped.</li>
+    <li>World Map: the place you look at is now in the middle.</li>
+  </ul>
+  <p><strong>Chat, messages and groups</strong></p>
+  <ul>
+    <li><strong>(protocol)</strong> Fixed: what you typed in a group chat did not arrive.</li>
+    <li>Opening a group chat no longer writes a line for everybody who is in it.</li>
+    <li>The buttons in the Group Chat window did something else. Clear, Mute, Pop Out and Close work now, and its list shows people's names.</li>
+    <li><strong>(protocol)</strong> Sending a group notice works again. In our tests, Second Life turned accented letters in a notice's subject into question marks; in the text they are fine.</li>
+    <li>Private messages people sent while you were offline are shown when you log in, once, with the time they were written. <code>/re</code> doesn't answer these, only somebody who has written since your login.</li>
+    <li>Times in chat, private messages and notices are now Second Life time. Before, they were UTC, and <code>/time</code> was an hour off in winter. Older saved lines are marked "UTC". The chat log files still use UTC.</li>
+    <li><strong>(protocol)</strong> Answering a friendship offer works, both Accept and Decline, and both people still see each other in their Friends list after logging in again.</li>
+    <li>With more than 50 conversations open in Messages, a button could act on the wrong conversation (Mark All Read, Profile, Save). That is fixed.</li>
+    <li>Messages, popped-out conversations, Group Chat and nearby Chat open large enough to read at every interface size.</li>
+    <li>A popped-out conversation stays on the screen when you close Messages. Popped-out IM windows go back to their default place once after this update.</li>
+    <li>The Chat button counts what others wrote while Chat was closed. A new line in your last conversation counts as unread while Messages is closed.</li>
+    <li><strong>(protocol)</strong> Busy mode answers each person once, not every message.</li>
+    <li>Busy mode is off after every start.</li>
+    <li><strong>(protocol)</strong> Changed: a chat line that starts with a place link is now said, like in the official viewer. To go there, click the link, or type <code>/tp</code> and the link.</li>
+    <li><strong>(protocol)</strong> "/1menu" without the space goes to channel 1, as "/1 menu" does.</li>
+    <li>The chat commands <code>/offerfriend &lt;name&gt;</code> and <code>/viewnote &lt;name&gt;</code> work now. Before, they did nothing and your line was said in public chat. <code>/viewnote</code> shows your own note about a person, only to you.</li>
+    <li><strong>(protocol)</strong> <code>/groundsit</code> and <code>/gsit</code> work now: you sit down on the ground.</li>
+    <li>Every conversation has its own text box. Before, a line could go to the wrong person if a new conversation opened at the moment you pressed Enter.</li>
+    <li>Saving a chat works with every letter and emoji, and "Saved" is said only when the file is there. Before, one emoji was enough and there was no file.</li>
+  </ul>
+  <p><strong>Money, scripts and buttons</strong></p>
+  <ul>
+    <li>Paying one of the ready-made amounts above L$50 now asks you first. A script that wants permission to take your L$ gets a second question that names the object and its owner.</li>
+    <li>Clicking a tip jar opens the Pay window.</li>
+    <li>Joining a group asks you first and shows the fee.</li>
+    <li>Buttons in Friends and Groups act on the person or group of their own row. With more than 50 friends, a few quick clicks on the filter button in Friends could remove a friend; that is fixed.</li>
+    <li>Of several buttons with the same name only the first worked (Edit and Remove of saved accounts, Teleport in the teleport history). Now all of them do.</li>
+    <li>The buttons of a notification always act on that notification, also when a new one arrives as you click.</li>
+    <li>A script's dialog shows all its buttons. A script's text box needs a click before you can type in it.</li>
+    <li>Eject, Ban, Return, Delete and Drop in the right-click menu of a person or an object need the mouse; no key presses them by accident.</li>
+    <li>When an object sets RLV rules, the RLV window says which of them OpenGirl applies and which it does not yet.</li>
+  </ul>
+  <p><strong>Login, teleport and moving</strong></p>
+  <ul>
+    <li>A short network outage no longer throws you out. OpenGirl now waits up to 100 seconds, as the official viewer does (before: 30), and tells you when the region stops answering and when it is back.</li>
+    <li>When a login fails, OpenGirl says what happened and what to do. It talks about your password only when the password was refused.</li>
+    <li><strong>(protocol)</strong> Passwords with more than 16 letters, or with letters like é or ü, should work now. Before, the right password could be refused.</li>
+    <li>A refused teleport now says why in a plain sentence.</li>
+    <li>A teleport to a region by its name gives up after 10 seconds and says so. Before, it could wait for ever.</li>
+    <li>Fixed: when you teleported several times in a short while, OpenGirl could close the connection to the region you had just entered, and you were logged out.</li>
+    <li><strong>(protocol)</strong> Set Home Here should now really set your home, and it tells you if the region doesn't allow it. Before, it told you your home was set, but it wasn't.</li>
+    <li>Jumping, or landing from a few meters up, no longer leaves your avatar stuck in a crouch.</li>
+    <li>After a teleport straight onto a floor, your avatar no longer stays in a floating pose.</li>
+    <li>Space no longer stops working as the jump key after the login or a teleport.</li>
+  </ul>
+  <p><strong>Windows and looks</strong></p>
+  <ul>
+    <li>CaliGirl has a new look: a new sign-in screen, a top bar made of separate floating pieces, one strip along the bottom, and light windows with white cards. CottageGirl is tidied up: clearer tabs and buttons, and small words are easier to read. GothGirl keeps her look; only her tabs and lists are clearer.</li>
+    <li>In CaliGirl and CottageGirl, small text is easier to read, also when the world behind a window is very dark or very bright.</li>
+    <li>Folders and items in the inventory are plain rows now, not a wall of buttons.</li>
+    <li>Buttons you can't use right now are grey but readable.</li>
+    <li>The warning before a region restarts is readable in every look and at every text size.</li>
+    <li>F6, F7 and F10 (the picture keys) now hide the whole user interface. F5, F3 or Esc bring it back; your windows are then where they were and the camera is free. It also comes back by itself when something needs an answer.</li>
+    <li><code>/closeall</code> and the ready-made layouts leave the menu bar, the bottom bar and the status bar on the screen.</li>
+    <li>Dragging the window up to nothing no longer closes the viewer.</li>
+    <li>Five settings that did nothing are gone from Preferences: Away mode, automatic away, chat text size, maximum bandwidth, Auto-decline Object Inventory.</li>
+  </ul>
+  <p><strong>Ellie</strong></p>
+  <ul>
+    <li><strong>(privacy)</strong> Before your first question to a company, Ellie tells you what is sent, to whom, and whose plan or key pays, then waits for your OK. After signing in, press Refresh; no restart needed. The sign-in is now simply called ChatGPT. Claude and Google are not available in OpenGirl yet.</li>
+    <li>Ellie with ChatGPT now uses the current model of your own ChatGPT account. The old version asked for a model that OpenAI has retired.</li>
+    <li>A "Sign out" button in her provider list, and <code>/ellie off</code> to switch her off. <code>/ellie help</code> shows the commands.</li>
+    <li>Ask "Where am I?", have her find things in your inventory by words in any order, open the map, or find live music.</li>
+    <li>When she can't answer, she says why in plain words, for example that your usage limit is reached.</li>
+    <li>The setup window says what it installs, from whom and how big, before it starts.</li>
+  </ul>
+  <p><strong>Upload a model</strong></p>
+  <ul>
+    <li>New: Upload a model. Drop a .glb or .gltf from Blender on the viewer: see it beside an avatar, from every distance, with its physics shape and our estimate of the land impact, and what to fix in Blender. You find it in the menu and in Panels, "Upload a model (check only)". Uploading itself comes later.</li>
+  </ul>
+  <p><strong>Loading, updates and logs</strong></p>
+  <ul>
+    <li>More robust against broken files.</li>
+    <li>OpenGirl starts, and keeps its panel layout, when your Windows user name has accents or letters outside plain English.</li>
+    <li>Two rare kinds of network message are now read correctly.</li>
+    <li>A download that gets stuck gives its place to the next one after 30 seconds. Before, a few stuck ones could hold up all textures and objects.</li>
+    <li>A damaged file in the cache (after a power cut, for example) is fetched again. Before, the same textures or objects stayed missing or blurred.</li>
+    <li>When the graphics card has no room for more materials, some parts stay invisible until there is room. Before, the viewer closed.</li>
+    <li>When the viewer can't start on a newer graphics card, the message no longer says that the driver is too old.</li>
+    <li><strong>(privacy)</strong> Music off now really disconnects from the land's music server; before, it only turned the volume down.</li>
+    <li><strong>(privacy)</strong> OpenGirl can now install its next update by itself, after checking our signature, if you say Yes when it asks. If you said Yes to "check and download" before, it asks you once more. You can switch it off in Preferences &gt; Network.</li>
+    <li>If your PC loses power during an update and OpenGirl doesn't start, download the newest Setup from <a href="https://opengirlviewer.com">https://opengirlviewer.com</a> and run it to the end.</li>
+    <li>The installer can't be cancelled while it copies files, and it tells you if it did not finish.</li>
+    <li><strong>(privacy)</strong> Uninstalling keeps your settings, logins and chat history unless you untick that box.</li>
+    <li><strong>(privacy)</strong> "Send logs" hides more: your Windows user folder, many names and avatar IDs of other people, and the text of invitations, offers, links and searches from older logs. Your own name and the places you visited stay in the logs, so please don't post them in public.</li>
+  </ul>
+  <p><strong>Not seen in Second Life yet</strong></p>
+  <p>These are repaired and tested here, but we haven't seen them in Second Life yet. If one still goes wrong, please tell us.</p>
+  <ul>
+    <li>Cylinders, cones and other round objects look round at every distance. Before, a cylinder had only six sides.</li>
+    <li>Rings, balls and cut cylinders have their right shape. Before, rings were pressed flat in four places, and textures on balls were upside down.</li>
+    <li>Light cones and other moving parts follow the thing they hang on, without staying a step behind.</li>
+    <li>Sculpted objects marked as inside out or mirrored are drawn the right way. Before, some ferns were inside out. Some other sculpted objects had the wrong shape, for example a record player.</li>
+    <li>Thin flexible hair shows fewer rows of light dots.</li>
+    <li>Light and shadow lie right on worn mesh. Before, clothes, hair and bodies were lit as if they stood at another angle.</li>
+    <li>The night sky is smooth, with much less grain.</li>
+    <li>"Auto" after a time button (Sunrise, Midday, Sunset, Midnight) brings the region's own sky back in regions with one fixed sky.</li>
+    <li>By day the sun makes small white sparkles on the water instead of wide beige patches, and the ripples no longer show a square grid from above.</li>
+    <li>Crossing into another region or parcel no longer flashes the default sky and water; the new water fades in within a second.</li>
+    <li>One object full of particles no longer brings the viewer to a stop.</li>
+    <li>World Map: the tiles show their real colours. Before, they were too dark.</li>
+    <li>If you bump into a parcel you can't enter, OpenGirl no longer shows its name and plays its music.</li>
+    <li>Avatars in crowded places no longer stay half drawn. An avatar is shown as a cloud until all of its body has loaded.</li>
+    <li>Somebody who walks far away and comes back keeps their own body shape. Before, they could stand there with a standard body for a while.</li>
+    <li>People who sit on something no longer sit about 13 centimeters too high.</li>
+    <li>What other people take off disappears at once.</li>
+    <li><strong>(protocol)</strong> Update of a saved outfit asks a second time when the server sends only a part of what you wear. Before, it saved that part, and the rest was missing from the outfit.</li>
+    <li>Animations no longer pile up in memory during a long evening.</li>
+    <li>With more than one group chat open, the highlighted tab is always the group you see and write to. Before, it could be another one.</li>
+    <li>"Clear" in Group Chat asks first.</li>
+    <li>Links in chat: every button opens its own link, also when several links or the same link twice are in one window. A web address at the end of a sentence no longer takes the full stop with it.</li>
+    <li><strong>(protocol)</strong> Unfinished commands, and channel lines like <code>/shout /1 text</code> or <code> /1 text</code>, are no longer said aloud to everyone.</li>
+    <li><strong>(privacy)</strong> With chat logs on, lines sent with /im and /re are saved under the other person's name, not under yours.</li>
+    <li><strong>(protocol)</strong> Edit Profile: Save no longer cuts long texts. If your About, your "First Life" text or your web address is too long for OpenGirl to read completely, it says so and changes nothing; use another viewer to edit that profile for now. Before, it could shorten the "First Life" text of your profile, for everyone.</li>
+    <li>Search &gt; Groups: View Info opens the group's window in front. A search that finds no group says "No results" instead of showing an empty row.</li>
+    <li>When you pay one of the ready-made amounts, the keyboard no longer pays by accident, and a double click no longer answers the question.</li>
+    <li><strong>(protocol)</strong> Payments carry the right label now: to an object as a payment to an object, to a person as a gift.</li>
+    <li>A script's dialog no longer jumps between two heights.</li>
+    <li>Take, Delete, Return and the rest of an open object menu no longer hit another object after a teleport or a region border.</li>
+    <li>Staying in one region for more than 24 hours no longer ends your session.</li>
+    <li>Holding Esc down, or pressing it several times during a slow teleport or login, no longer logs you out.</li>
+    <li>Walking with the arrow keys no longer moves a cursor in the panel you clicked last, so Space jumps instead of pressing a button there.</li>
+    <li>Letters typed with AltGr, like the euro sign, no longer open and close panels.</li>
+    <li>When the graphics can't start, OpenGirl tells you why and what to do. Before, the window just vanished.</li>
+    <li>Repaired a fault that could, rarely, crash OpenGirl while many textures load.</li>
+    <li>One folder that gets no answer no longer stops the rest of the inventory from loading.</li>
+    <li>If the name of your Windows user folder has letters outside plain English, music no longer breaks off when another sound plays.</li>
+  </ul>
+  <p><strong>Known issues in this version:</strong></p>
+  <ul>
+    <li>If two accounts sign in on the same PC with the same Windows user, each can see the other's open conversations in Messages. Until this is repaired, close private conversations with the X on their tab in Messages before you sign out. The X of a popped-out window keeps the conversation. Chat logs stay in the OpenGirl folder.</li>
+    <li>Empty Trash: the question "Permanently delete ... items in Trash?" stays in the Inventory window until you answer it. If you delete more things while it is open and then press Empty, those are deleted for good too, although the question still shows the old number. If you deleted something in between, press Cancel and click Empty Trash again. We are repairing this.</li>
+    <li>Whispering: Say, Shout and Whisper at the top of Chat only choose which lines you see. What you type there is said normally. To whisper, type <code>/whisper</code> and your words. If Chat looks empty, press All.</li>
+    <li>Things sold with "Buy" can't be bought in OpenGirl yet. Don't use Pay on them: you could pay and get nothing.</li>
+    <li>New in this version: if you click a vendor again while its Pay window is still open, the window keeps the old price. Press Cancel first, then click the vendor again.</li>
+    <li>"Return" on an object, and <code>/return</code>, act at once, without asking. Second Life's own warning says that an object that was deeded to a group and can't be transferred is deleted instead of going back. <code>/return</code> takes the object whose Inspector is open, not the one you just right-clicked.</li>
+    <li>Some typed commands act at once, where the buttons ask first. <code>/leave</code> with a part of a name leaves that group, not just its chat. <code>/clearim</code> clears all your private conversations. <code>/note Name</code> without a text deletes your note about that person; <code>/viewnote Name</code> shows it.</li>
+    <li>Don't rely on Ban, Freeze and Unfreeze in this version: they are sent in a wrong form, and the Console says they worked even if nothing happened. Use another viewer for these. Above all, don't use Freeze or Unfreeze on people: Unfreeze may not let them go. Eject is meant for estate owners and managers only, not for someone who only owns the parcel, and we have not tried it live yet: check that the person is really gone.</li>
+    <li>A gift you accept may not show in your inventory right away. Press Refresh and open the folder, or log in again.</li>
+    <li>Ellie sends people's names as "avatar 1", "avatar 2", but a name you typed can still go out in a later question, after that person has left or you have closed their IM tab. We plan to repair this in the next version. Until then, don't type a name to Ellie that you want to keep private.</li>
+    <li>The Nearby window opens too narrow to show anyone. Drag its right edge to the right until you see the names and all four buttons (about 700 pixels). OpenGirl remembers the width.</li>
+    <li>In our tests, the picture sometimes stopped for a few seconds, rarely longer, while a crowded place was loading. Then it went on. Older versions did this too. We are looking for the cause.</li>
+    <li>People who wear only the old Second Life body, without a mesh body, are shown as a cloud. A mesh body with the old head is shown without a head. We are working on it.</li>
+    <li>OpenGirl has no voice chat yet. The Voice window opens, but its controls do nothing.</li>
+  </ul>
+  <p><strong>Avatars and world</strong></p>
+  <ul>
+    <li>Now and then a person nearby, or your own avatar, can be invisible while nothing on the screen moves: after you log in, after you walk into the next region, or when somebody arrives or changes outfit. Move your camera or take a step and they appear. After a teleport this should no longer happen.</li>
+    <li>On graphics cards with little memory (4 GB), some people can stay missing for a minute or so after you log in or teleport into a crowded place, longer on slow computers, then they all appear.</li>
+    <li>On graphics cards with about 4 GB of memory or less, the picture can stutter more than in 0.7.3 in very full places. In return, more people there are shown complete.</li>
+    <li>Rare: two rigged attachments on one avatar can erase each other (one goes missing or flickers).</li>
+    <li>A partial alpha can hide a whole body part.</li>
+    <li>A person on a stool's edge can sit a few centimeters into the cushion, or keep some centimeters of air on a bench. Some people stand too high or too low, on slopes or with certain bodies.</li>
+    <li>If you close OpenGirl within about 10 seconds after clicking Wear on an outfit, you could come back wearing the old and the new clothes together. Click Wear on that outfit again and it's right.</li>
+    <li>My avatar: not tried yet with a shape that you are not allowed to change or copy. If you may not change it, "My avatar" says so and its sliders are grey: put on another shape first. If you may not copy it, "Save as a new shape" is off.</li>
+    <li>My avatar: seven face sliders are grey on purpose. They only change the old built-in head.</li>
+    <li>Jumping with an animation overrider (AO) isn't tested yet. If your avatar gets stuck in a crouch: choose Avatar &gt; Fly, wait two seconds, then choose Avatar &gt; Fly again.</li>
+    <li>Most particle effects (snow, smoke, sparks, many worn effects) are not drawn yet. The ones that do show are lost when the thing that makes them moves; they return when its script sets them again, or when you come back to the region.</li>
+    <li>The old built-in trees and grass of Second Life are not shown yet. Trees made of mesh are.</li>
+    <li>The ground of neighbouring regions is not drawn yet: past the region border you see water or sky.</li>
+    <li>If someone changes the shape of the land while you are there, you keep seeing the old shape until you teleport away and come back. If it still looks old then, log out and in again.</li>
+    <li>Sky: in some regions the horizon is too bright, and the moon is bigger than in Second Life's viewer.</li>
+    <li>At noon, skin, hair, cloth and ground without PBR materials look brighter than in Second Life's viewer, and faces can look very pale.</li>
+    <li>When your avatar stops after walking or running, a worn hat (or another worn item that is not rigged mesh) can slip out of place for a moment. It then sits right again.</li>
+    <li>On AMD cards some floors and walls can stay less sharp than they should, even when you stand right in front of them.</li>
+    <li>On some walls and floors the texture has the wrong size. It is easiest to see on brick.</li>
+    <li>Worn things that are not rigged, like some jewellery and shoes, show glTF materials without bumps, metal or glow.</li>
+    <li>With SSAO switched off, the light can be wrong: in fullscreen from the start, and in a window after you change its size. Keep SSAO on; that also repairs it.</li>
+    <li>Standard water mirrors the sky only, not hills, houses, trees or avatars. With Standard water the view under water is as clear as above: no haze, no colour.</li>
+    <li>High water: on open sea, pale patches with hard edges can show.</li>
+    <li>High water costs small graphics cards noticeably more: at noon in a 1520 x 786 window about 1.3 ms per frame on an RTX 2060 and 7 to 9 ms on AMD graphics built into the processor (less at sunset and at night).</li>
+  </ul>
+  <p><strong>Messages and privacy</strong></p>
+  <ul>
+    <li>Two accounts on one PC: saved IMs, notes about people, blocks and teleport history belong to the program folder, not to the account. A second account that signs in with the same OpenGirl sees and uses them too: it can read the first account's saved IMs and notes, and people the first one blocked are blocked for it as well. Ellie's sign-in is also shared. Until we keep accounts apart, please don't share one OpenGirl with somebody who shouldn't see your messages.</li>
+    <li>While Messages is minimised, you get no notice of new messages in the conversation that is open in it; a person's own window that is minimised gives none either. Close it instead.</li>
+    <li>Friend requests and item offers you did not answer before logging out are not shown again at the next login.</li>
+    <li>Quick Find: a click on a group or a conversation does nothing yet. Open them from the Groups or IM window.</li>
+    <li>The Console says "Paid L$..." as soon as a payment is sent, even if Second Life refuses it afterwards. Your balance shows what really happened.</li>
+    <li>If Second Life refuses a payment, for example because there isn't enough money, the Pay window closes without a message. Look at your balance to see whether you paid.</li>
+    <li>While the question about L$ is open, answer it first, before you click anything else on the screen.</li>
+    <li>Profiles do not show a person's picks yet.</li>
+    <li>Ellie with the ChatGPT sign-in was only tested against a stand-in server for this version.</li>
+    <li>A note about a person that has several lines keeps only its first line after the next start. Keep longer notes somewhere else for now.</li>
+    <li>Answer an offer from an object with Accept or Decline. If you close its window with X, the offer is gone.</li>
+  </ul>
+  <p><strong>Building, land and inventory</strong></p>
+  <ul>
+    <li>Build Tools can't select an object by clicking it yet, so you can't move, turn or resize things with it. Open it with the Build button at the bottom; the menu item does nothing yet.</li>
+    <li>In Land Tools, the six terrain buttons (Raise, Lower, Flatten, Smooth, Noise, Revert) and the Brush Size and Strength sliders do nothing yet.</li>
+    <li>After a teleport, About Land can show the previous land's owner and description under the new region's name for a moment.</li>
+    <li>Derender only stops an object's sound so far. The object stays visible.</li>
+    <li>The Library is read-only, and it is hidden while you search or filter your inventory by type.</li>
+    <li>Inventory: if a list changes at the moment you click, Detach in the Worn list can act on the row next to it. Look at the list after the click.</li>
+    <li>Upload a model: when you zoom in until glass reaches past the right edge of the large picture, a narrow strip at that edge shows no glass. Your model is fine.</li>
+    <li>Upload a model: with a large text size on a small screen, the words inside the window get smaller instead of bigger.</li>
+  </ul>
+  <p><strong>Connection, sound and settings</strong></p>
+  <ul>
+    <li>A teleport whose reply stalls can freeze the window for up to 20 seconds. Then it goes on.</li>
+    <li>After your connection drops for a while, some surfaces can stay grey, and some sounds and animations can stay missing. A teleport to another region brings most surfaces back; a restart brings back everything.</li>
+    <li>If the name of your Windows user folder has letters outside plain English, like é, ü or Russian letters, sounds in the world can stay silent.</li>
+    <li>RLV: only part of the rules work: sitting and standing up, talking in nearby chat, and taking off and putting on attachments and clothes. OpenGirl does not hide your location, names or IMs when an object asks for it, and does not stop you teleporting. Full list: <a href="https://opengirlviewer.com/protocol.html">https://opengirlviewer.com/protocol.html</a>, section 9.</li>
+    <li>With RLV on, forced detach commands are not all supported yet: @detach=force (alone or with an attachment point), @remattach with an id and @detachme do nothing. Detach by folder works, and so do the locks on attachments and on clothes. @remoutfit takes off all clothes at once, not yet a single layer, and the folder locks (@detachthis, @attachthis and their "all" forms) do nothing yet.</li>
+    <li>Away mode, automatic away, the chat text size and the bandwidth limit are not in this version yet; their settings are hidden.</li>
+    <li>If a file is in use while an update installs and you click "Try again", Setup can say that it did not finish although it did. Start OpenGirl again; nothing is lost.</li>
+    <li>Use one OpenGirl at a time. Signing in with a second one signs the first one out without asking.</li>
+    <li>If your only headset or speaker was unplugged and the sound stays away: teleport once, or start OpenGirl again.</li>
+    <li>If you change the screen or its resolution while in fullscreen and the picture has the wrong size: in Preferences, switch Windowed on and off again.</li>
+  </ul>
   <h2><span>Alpha 7, update 3: v0.7.3-alpha (build 96e17743), 20 December 2026</span></h2>
   <ul>
     <li><strong>(protocol)</strong> The Library is in your inventory: a "Library (read-only)" folder sits under your own folders. Click an item for its menu. <strong>Copy to My Inventory</strong> puts a copy in your folder for that kind of item. Or choose <strong>Copy (to paste)</strong>, right-click one of your own folders and choose <strong>Paste here</strong>. Chat shows one line when a copy starts and one when it ends ("Copied", "Couldn't confirm" or "Not copied").</li>
