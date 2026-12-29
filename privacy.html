@@ -167,32 +167,43 @@
   <p>OpenSuite, our developer kit, has a Record button that saves a Second Life session to a file so a bug can be
   played back and found. The OpenGirl viewer you download from this site has no recorder.
   The OpenSuite record build signs in to Second Life as OpenGirlDev. A recording is saved in
-  OpenSuite's <code>captures</code> folder on your PC, named after the place and the time it started. OpenSuite does
-  not upload it; it leaves your PC only if you send it yourself. If you ask an AI assistant (for example Claude Code)
-  to read a recording, what it reads is sent to that assistant's provider under their terms.</p>
+  OpenSuite's <code>captures</code> folder on your PC, named after the word you type for the place, the day and a
+  number. OpenSuite does not upload it; it leaves your PC only if you send it yourself. If you ask an AI assistant (for
+  example Claude Code) to read a recording, what it reads is sent to that assistant's provider under their terms.</p>
+  <p><strong>A recording can show who was there.</strong> Names are replaced, but people can still be recognized by
+  their clothes, their skin and the shape of their body. Treat it like a photo of the people in it, and don't post it in
+  public. These are the main points; the full list is in the file <code>RECORDINGS.md</code> that comes with OpenSuite.
+  They are true for recordings made with OpenSuite v0.7.4.1 or later. Older ones hold more, among other things your
+  session's access links; keep them for yourself, too, and never give one away while you are still logged in.</p>
   <ul>
-    <li><strong>The privacy filter is always on.</strong> In OpenSuite's record build it can't be turned off: chat and
-      IM text are emptied, avatar names and the avatar IDs it recognises are replaced with stand-ins, hover text is
-      emptied, most other text becomes a token (region names stay), and messages it doesn't know are dropped. It can
-      miss the ID of a person or a group. <strong>Correction, December 24, 2026:</strong> this page used to say that
-      stand-ins replace names and IDs everywhere they appear. The filter can miss an ID.</li>
-    <li><strong>A recording holds your session's access links.</strong> It also keeps your session's temporary access
-      links (capability URLs). They name no one and are tied to that session, so never share a recording before you have
-      logged out, and after that only with someone you trust.</li>
+    <li><strong>What it still shows of the others.</strong> Their shape and height, the objects they wear with the
+      objects' IDs and pictures, where everyone stood and moved, the animations and sounds, and what is written in a
+      picture. Second Life writes into every mesh and into most pictures which account uploaded it, and that can be
+      looked up: whoever wore or showed something of their own making can be found by name.</li>
+    <li><strong>Where and when.</strong> Every place you were in while recording, with its position on the grid and the
+      objects that stood there, and the day. The region's clock leaves six possible times on that day.</li>
+    <li><strong>What it shows of you.</strong> Which avatar is yours, your HUDs, your camera and movement keys, your
+      friends as stand-ins (how many were online, when, and which of the people there are among them), who wrote to whom
+      and when, without the words, how your inventory is built up, without its names, and that two recordings come from
+      the same PC.</li>
+    <li><strong>What is left out.</strong> The recorder writes only what is on its list. Chat, IM text, the words you
+      searched for and hover text are emptied. The names of people, objects, parcels, groups and regions are replaced by
+      stand-ins, and so are the IDs of people, groups and sessions, of your inventory items and folders, of the pictures
+      on an avatar's body itself (skin, tattoos, painted-on clothes), and your session's access links. Your internet
+      address and your money are not in it. In OpenSuite's record build this filter can't be turned off. It can still
+      miss something.</li>
     <li><strong>The asset files are encrypted, the rest is not.</strong> Every texture, mesh, animation, baked avatar
       texture, sound, material, landmark, clothing item, body part, gesture and environment setting is encrypted before
       it is written, with a key Windows keeps for your account on this PC
       (<code>%LOCALAPPDATA%\OpenGirl\capture_seal.key</code>,
-      or <code>%LOCALAPPDATA%\Babygirl\capture_seal.key</code> if only that older folder exists). The rest of a recording is not encrypted and anyone who
-      has the file can read it: the start time, the places, what happened, the objects (their shapes, positions,
-      colours and texture and mesh IDs), the IDs of the assets and of your inventory items and folders, your own avatar's
-      baked texture IDs, any ID of a person or a group the filter missed, the exact size of each encrypted asset, and a
-      short code that is the same in every recording you make.</li>
+      or <code>%LOCALAPPDATA%\Babygirl\capture_seal.key</code> if only that older folder exists). Anyone who has the file
+      can read the rest, also the exact size of each encrypted asset and a short code that is the same in every recording
+      you make.</li>
     <li><strong>What the encryption does and doesn't do.</strong> Copying a recording to another PC or Windows account
       doesn't hand over the asset files: it plays back without them and says how many were missing. But the recording
-      lists the asset IDs, and most assets can be downloaded from Second Life by ID. Any program running as you, and
-      the PC's administrators, can open the encrypted files. It is not DRM, it does not detect changes to the file, and
-      it does not make a recording anonymous.</li>
+      lists the IDs of most of them, and most assets can be downloaded from Second Life by ID. Any program running as you,
+      and the PC's administrators, can open the encrypted files. It is not DRM, it does not detect changes to the file,
+      and it does not hide who was there.</li>
     <li><strong>No key, no recording.</strong> If Windows can't open or make the key, nothing is recorded; it never
       records the assets unencrypted instead.</li>
     <li><strong>The key, and deleting it.</strong> The key is the file
